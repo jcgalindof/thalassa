@@ -7,3 +7,5 @@ build/
 .cache/
 data/raw/
 *.log
+.vscode/
+
