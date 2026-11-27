@@ -1,0 +1,44 @@
+{
+  "type": "FeatureCollection",
+  "name": "thalassa_poc_beaches",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "playa-langosta",
+      "properties": {
+        "name": "Playa Langosta",
+        "municipality": "Benito Juárez",
+        "city": "Cancún",
+        "state": "Quintana Roo",
+        "country": "MX",
+        "coordinate_status": "approximate_reference_point",
+        "coordinate_source": "SESA Quintana Roo, resultados de calidad bacteriológica del agua de mar (abril de 2014)",
+        "source_coordinate_dms": "21° 08' 42.1\" N, 86° 46' 54.3\" W",
+        "notes": "Punto de referencia para consultas de modelo; revisar ubicación frente a la línea de costa antes de usar."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-86.78175, 21.145028]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "playa-delfines",
+      "properties": {
+        "name": "Playa Delfines",
+        "municipality": "Benito Juárez",
+        "city": "Cancún",
+        "state": "Quintana Roo",
+        "country": "MX",
+        "coordinate_status": "approximate_reference_point",
+        "coordinate_source": "SESA Quintana Roo, resultados de calidad bacteriológica del agua de mar (abril de 2014)",
+        "source_coordinate_dms": "21° 03' 37.3\" N, 86° 46' 45.7\" W",
+        "notes": "Punto de referencia para consultas de modelo; revisar ubicación frente a la línea de costa antes de usar."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-86.779361, 21.060361]
+      }
+    }
+  ]
+}
