@@ -1,0 +1,34 @@
+{
+  "status": "draft",
+  "generated_at": "2026-11-27T15:18:43Z",
+  "valid_period": {
+    "start": "2026-11-27T06:00:00Z",
+    "end": "2026-11-28T00:00:00Z",
+    "label": "27 nov, 01:00–19:00 · hora de Cancún"
+  },
+  "ranking_method": "Ordenado por menor oleaje significativo promedio en el periodo común; el viento se muestra como contexto.",
+  "sources": {
+    "waves": "Copernicus Marine · cmems_mod_glo_wav_anfc_0.083deg_PT3H-i",
+    "wind": "GFS / Unidata · componentes U/V a 10 m"
+  },
+  "notice": "Datos de muestra del POC. Las celdas de pronóstico no son mediciones en la playa; no usar para decisiones de seguridad.",
+  "beaches": [
+    {
+      "id": "playa-langosta",
+      "name": "Playa Langosta",
+      "coordinates": {"lat": 21.135, "lon": -86.755},
+      "wave": {"mean_m": 0.86, "max_m": 0.94},
+      "wind": {"mean_kmh": 16.4},
+      "summary": "El oleaje sale un poco más alto; a cambio, el pronóstico muestra menos viento durante el periodo."
+    },
+    {
+      "id": "playa-delfines",
+      "name": "Playa Delfines",
+      "coordinates": {"lat": 21.060, "lon": -86.780},
+      "wave": {"mean_m": 0.80, "max_m": 0.88},
+      "wind": {"mean_kmh": 19.2},
+      "summary": "La primera opción si priorizas oleaje más bajo. El modelo también proyecta más viento que en Langosta."
+    }
+  ]
+}
+
