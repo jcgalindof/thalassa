@@ -24,13 +24,17 @@ Comprobar qué información pública se puede obtener de forma reproducible para
 
 ## Estado
 
-Hay scripts para descargar manualmente Copernicus Marine, GFS, el pronóstico horario municipal del SMN y reportes de sargazo. El flujo completo se ejecuta con:
+Hay scripts para descargar Copernicus Marine, GFS, el pronóstico horario municipal del SMN y reportes de sargazo. El flujo recomendado, con respaldo de los JSON en Git, se ejecuta con:
 
 ```bash
-python scripts/update_weather.py
+python scripts/refresh_weather_with_git.py
 ```
 
-El comando conserva los NetCDF originales en `data/raw/`, actualiza `website/data/weather.smn.cun.json` y `website/data/sargazo.cun.json` cuando responden las fuentes y genera un pronóstico en estado `draft`. Si el SMN o Sargazo.info no responden, conserva su último archivo y continúa. Para consultar únicamente el pronóstico municipal del SMN:
+Antes de actualizar, guarda y sube a GitHub un snapshot de los archivos JSON del sitio. Después ejecuta la cadena de descarga y, si termina correctamente, guarda y sube los JSON nuevos en otro commit. Si la cadena falla, restaura los JSON al snapshot anterior. Los NetCDF originales se conservan localmente en `data/raw/` y no se agregan a Git. El comando actualiza `website/data/weather.smn.cun.json` y `website/data/sargazo.cun.json` cuando responden las fuentes y genera un pronóstico en estado `draft`; si el SMN o Sargazo.info no responden, conserva su último archivo y continúa.
+
+El repositorio debe tener configurado el remoto y la rama debe poder subirse con `git push`. El lanzador solo prepara estos tres JSON: `weather.cun.json`, `weather.smn.cun.json` y `sargazo.cun.json`; si hay otros archivos ya preparados para commit, se detiene para no incluir cambios ajenos. Para ejecutar la actualización sin snapshots automáticos de Git, usa `python scripts/update_weather.py`.
+
+Para consultar únicamente el pronóstico municipal del SMN:
 
 ```bash
 python scripts/fetch_smn_weather.py
@@ -50,7 +54,7 @@ python scripts/build_weather_json.py
 
 ### Actualización automática cada seis horas en macOS
 
-El lanzador [refresh_weather_every_6h.sh](scripts/refresh_weather_every_6h.sh) ejecuta Copernicus/GFS, reconstruye el pronóstico por playa y después consulta el panorama municipal del SMN. Para instalarlo en el cron del usuario, abre `crontab -e` y agrega:
+El lanzador [refresh_weather_every_6h.sh](scripts/refresh_weather_every_6h.sh) usa el mismo flujo con snapshots de Git, también consulta sargazo y puede reenviar los argumentos de `update_weather.py`. Para instalarlo en el cron del usuario, abre `crontab -e` y agrega:
 
 ```cron
 20 */6 * * * /bin/zsh /Volumes/External/thalassa/scripts/refresh_weather_every_6h.sh >> /tmp/thalassa-weather-cron.log 2>&1

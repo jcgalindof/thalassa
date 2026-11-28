@@ -16,6 +16,4 @@ fi
 
 cd "$PROJECT_ROOT/scripts"
 print "=== Thalassa refresh: $(date '+%Y-%m-%d %H:%M:%S %Z') ==="
-"$PYTHON" fetch_model_data.py
-"$PYTHON" build_weather_json.py
-"$PYTHON" fetch_smn_weather.py
+"$PYTHON" refresh_weather_with_git.py
