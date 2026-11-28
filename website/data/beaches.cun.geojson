@@ -1,7 +1,62 @@
 {
   "type": "FeatureCollection",
-  "name": "thalassa_poc_beaches",
+  "name": "beaches.cun",
+  "locality_code": "CUN",
   "features": [
+    {
+      "type": "Feature",
+      "id": "playa-del-nino",
+      "properties": {
+        "name": "Playa del Niño",
+        "municipality": "Benito Juárez",
+        "city": "Cancún",
+        "state": "Quintana Roo",
+        "country": "MX",
+        "coordinate_status": "official_sampling_site",
+        "coordinate_source": "SESA Quintana Roo, Calidad bacteriológica del agua de mar, junio de 2016",
+        "source_coordinate_dms": "21° 11' 35.6\" N, 86° 48' 21.0\" W",
+        "notes": "Coordenada reportada para el sitio de muestreo. Punto de referencia para consulta de modelo; verificar ubicación y celda marina.",
+        "coordinate_source_url": "https://www.salud.qroo.gob.mx/portal/descargas/playas/Resultados%20para%20subir%20a%20la%20pagina%20de%20SESA%20-%20Pre%20vacacionales%20Junio%202016.pdf",
+        "photo": "img/playa-del-nino.jpeg",
+        "shoreline_facing_deg": 0,
+        "shoreline_facing_label": "Norte",
+        "shoreline_facing_note": "Orientación costera aproximada; validar con cartografía de línea de costa."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.805833,
+          21.193222
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "playa-las-perlas",
+      "properties": {
+        "name": "Playa Las Perlas",
+        "municipality": "Benito Juárez",
+        "city": "Cancún",
+        "state": "Quintana Roo",
+        "country": "MX",
+        "coordinate_status": "official_sampling_site",
+        "coordinate_source": "SESA Quintana Roo, Calidad bacteriológica del agua de mar, junio de 2016",
+        "source_coordinate_dms": "21° 09' 25.6\" N, 86° 47' 58.9\" W",
+        "notes": "Coordenada reportada para el sitio de muestreo. Punto de referencia para consulta de modelo; verificar ubicación y celda marina.",
+        "coordinate_source_url": "https://www.salud.qroo.gob.mx/portal/descargas/playas/Resultados%20para%20subir%20a%20la%20pagina%20de%20SESA%20-%20Pre%20vacacionales%20Junio%202016.pdf",
+        "photo": "img/playa-las-perlas.avif",
+        "shoreline_facing_deg": 0,
+        "shoreline_facing_label": "Norte",
+        "shoreline_facing_note": "Orientación costera aproximada; validar con cartografía de línea de costa."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.799694,
+          21.157111
+        ]
+      }
+    },
     {
       "type": "Feature",
       "id": "playa-langosta",
@@ -14,11 +69,151 @@
         "coordinate_status": "approximate_reference_point",
         "coordinate_source": "SESA Quintana Roo, resultados de calidad bacteriológica del agua de mar (abril de 2014)",
         "source_coordinate_dms": "21° 08' 42.1\" N, 86° 46' 54.3\" W",
-        "notes": "Punto de referencia para consultas de modelo; revisar ubicación frente a la línea de costa antes de usar."
+        "notes": "Punto de referencia para consultas de modelo; revisar ubicación frente a la línea de costa antes de usar.",
+        "coordinate_source_url": "https://salud.qroo.gob.mx/portal/descargas/playas/Resultados%20Agua%20de%20Mar%20Abril%202014.pdf",
+        "photo": "img/playa-langosta.jpeg",
+        "shoreline_facing_deg": 90,
+        "shoreline_facing_label": "Este",
+        "shoreline_facing_note": "Orientación costera aproximada; validar con cartografía de línea de costa."
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [-86.78175, 21.145028]
+        "coordinates": [
+          -86.78175,
+          21.145028
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "playa-tortugas",
+      "properties": {
+        "name": "Playa Tortugas",
+        "municipality": "Benito Juárez",
+        "city": "Cancún",
+        "state": "Quintana Roo",
+        "country": "MX",
+        "coordinate_status": "official_sampling_site",
+        "coordinate_source": "SESA Quintana Roo, Calidad bacteriológica del agua de mar, junio de 2016",
+        "source_coordinate_dms": "21° 08' 21.9\" N, 86° 46' 08.3\" W",
+        "notes": "Coordenada reportada para el sitio de muestreo. Punto de referencia para consulta de modelo; verificar ubicación y celda marina.",
+        "coordinate_source_url": "https://www.salud.qroo.gob.mx/portal/descargas/playas/Resultados%20para%20subir%20a%20la%20pagina%20de%20SESA%20-%20Pre%20vacacionales%20Junio%202016.pdf",
+        "photo": "img/playa-tortugas.jpg",
+        "shoreline_facing_deg": 90,
+        "shoreline_facing_label": "Este",
+        "shoreline_facing_note": "Orientación costera aproximada; validar con cartografía de línea de costa."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.768972,
+          21.139417
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "playa-caracol",
+      "properties": {
+        "name": "Playa Caracol",
+        "municipality": "Benito Juárez",
+        "city": "Cancún",
+        "state": "Quintana Roo",
+        "country": "MX",
+        "coordinate_status": "approximate_reference_point",
+        "coordinate_source": "OpenStreetMap, punto aproximado publicado en Datos abiertos de las playas de Cancún (2026)",
+        "notes": "Punto aproximado derivado de OpenStreetMap. Verificar ubicación frente a la costa y celda marina antes de usar.",
+        "coordinate_source_url": "https://playasdecancun.com/datos-abiertos/",
+        "photo": "img/playa-caracol.jpeg",
+        "shoreline_facing_deg": 90,
+        "shoreline_facing_label": "Este",
+        "shoreline_facing_note": "Orientación costera aproximada; validar con cartografía de línea de costa."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.7478,
+          21.1379
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "playa-gaviota-azul",
+      "properties": {
+        "name": "Playa Gaviota Azul (Forum)",
+        "municipality": "Benito Juárez",
+        "city": "Cancún",
+        "state": "Quintana Roo",
+        "country": "MX",
+        "coordinate_status": "approximate_reference_point",
+        "coordinate_source": "OpenStreetMap, punto aproximado publicado en Datos abiertos de las playas de Cancún (2026)",
+        "notes": "Punto aproximado derivado de OpenStreetMap. Forum y Gaviota Azul se tratan como un mismo tramo; verificar ubicación frente a la costa y celda marina.",
+        "coordinate_source_url": "https://playasdecancun.com/datos-abiertos/",
+        "photo": "img/playa-gaviota-azul-cancun.webp",
+        "shoreline_facing_deg": 90,
+        "shoreline_facing_label": "Este",
+        "shoreline_facing_note": "Orientación costera aproximada; validar con cartografía de línea de costa."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.7464,
+          21.1323
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "playa-chac-mool",
+      "properties": {
+        "name": "Playa Chac Mool",
+        "municipality": "Benito Juárez",
+        "city": "Cancún",
+        "state": "Quintana Roo",
+        "country": "MX",
+        "coordinate_status": "official_reference_point",
+        "coordinate_source": "SEMARNAT, listado georreferenciado de playas, referencia Blue Flag 2025",
+        "notes": "Coordenada de referencia publicada para la playa. Verificar ubicación frente a la costa y celda marina antes de usar.",
+        "coordinate_source_url": "https://semarnat-plataforma-haab.s3.us-east-1.amazonaws.com/media/default/Playas.pdf",
+        "photo": "img/playa-chac-mool.jpg",
+        "shoreline_facing_deg": 90,
+        "shoreline_facing_label": "Este",
+        "shoreline_facing_note": "Orientación costera aproximada; validar con cartografía de línea de costa."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.749031,
+          21.128534
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "playa-marlin",
+      "properties": {
+        "name": "Playa Marlín",
+        "municipality": "Benito Juárez",
+        "city": "Cancún",
+        "state": "Quintana Roo",
+        "country": "MX",
+        "coordinate_status": "official_sampling_site",
+        "coordinate_source": "SESA Quintana Roo, Calidad bacteriológica del agua de mar, junio de 2016",
+        "source_coordinate_dms": "21° 06' 12.8\" N, 86° 45' 47.5\" W",
+        "notes": "Coordenada reportada para el sitio de muestreo. Punto de referencia para consulta de modelo; verificar ubicación y celda marina.",
+        "coordinate_source_url": "https://www.salud.qroo.gob.mx/portal/descargas/playas/Resultados%20para%20subir%20a%20la%20pagina%20de%20SESA%20-%20Pre%20vacacionales%20Junio%202016.pdf",
+        "photo": "img/playa-marlin.jpeg",
+        "shoreline_facing_deg": 90,
+        "shoreline_facing_label": "Este",
+        "shoreline_facing_note": "Orientación costera aproximada; validar con cartografía de línea de costa."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.763194,
+          21.103556
+        ]
       }
     },
     {
@@ -33,11 +228,45 @@
         "coordinate_status": "approximate_reference_point",
         "coordinate_source": "SESA Quintana Roo, resultados de calidad bacteriológica del agua de mar (abril de 2014)",
         "source_coordinate_dms": "21° 03' 37.3\" N, 86° 46' 45.7\" W",
-        "notes": "Punto de referencia para consultas de modelo; revisar ubicación frente a la línea de costa antes de usar."
+        "notes": "Punto de referencia para consultas de modelo; revisar ubicación frente a la línea de costa antes de usar.",
+        "coordinate_source_url": "https://salud.qroo.gob.mx/portal/descargas/playas/Resultados%20Agua%20de%20Mar%20Abril%202014.pdf",
+        "photo": "img/playa-delfines.jpg",
+        "shoreline_facing_deg": 90,
+        "shoreline_facing_label": "Este",
+        "shoreline_facing_note": "Orientación costera aproximada; validar con cartografía de línea de costa."
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [-86.779361, 21.060361]
+        "coordinates": [
+          -86.779361,
+          21.060361
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "playa-coral",
+      "properties": {
+        "name": "Playa Coral",
+        "municipality": "Benito Juárez",
+        "city": "Cancún",
+        "state": "Quintana Roo",
+        "country": "MX",
+        "coordinate_status": "official_reference_point",
+        "coordinate_source": "SEMARNAT, listado georreferenciado de playas, referencia Blue Flag 2025",
+        "notes": "Coordenada de referencia publicada para la playa. Verificar ubicación frente a la costa y celda marina antes de usar.",
+        "coordinate_source_url": "https://semarnat-plataforma-haab.s3.us-east-1.amazonaws.com/media/default/Playas.pdf",
+        "photo": "img/playa-coral.webp",
+        "shoreline_facing_deg": 90,
+        "shoreline_facing_label": "Este",
+        "shoreline_facing_note": "Orientación costera aproximada; validar con cartografía de línea de costa."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.811766,
+          21.025245
+        ]
       }
     }
   ]

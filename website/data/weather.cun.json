@@ -1,34 +1,417 @@
 {
   "status": "draft",
-  "generated_at": "2026-11-27T15:18:43Z",
+  "generated_at": "2026-11-28T23:17:45Z",
   "valid_period": {
-    "start": "2026-11-27T06:00:00Z",
-    "end": "2026-11-28T00:00:00Z",
-    "label": "27 nov, 01:00–19:00 · hora de Cancún"
+    "start": "2026-11-28T21:00:00Z",
+    "end": "2026-11-30T21:00:00Z",
+    "label": "28 nov, 16:00–30 nov, 16:00 · hora de Cancún"
   },
-  "ranking_method": "Ordenado por menor oleaje significativo promedio en el periodo común; el viento se muestra como contexto.",
+  "ranking_method": "Ordenado por menor oleaje significativo promedio en los horarios comunes de ambos modelos; el viento se muestra como contexto.",
   "sources": {
     "waves": "Copernicus Marine · cmems_mod_glo_wav_anfc_0.083deg_PT3H-i",
-    "wind": "GFS / Unidata · componentes U/V a 10 m"
+    "wind": "Unidata / NOAA NCEP GFS 0.25° · viento a 10 m"
   },
-  "notice": "Datos de muestra del POC. Las celdas de pronóstico no son mediciones en la playa; no usar para decisiones de seguridad.",
+  "notice": "Pronósticos de modelos globales, no mediciones en cada playa ni avisos de seguridad. Varias playas pueden compartir una misma celda.",
   "beaches": [
     {
+      "id": "playa-del-nino",
+      "model_cells": {
+        "waves": {
+          "lat": 21.166667,
+          "lon": -86.75,
+          "distance_km": 6.5
+        },
+        "wind": {
+          "lat": 21.25,
+          "lon": -86.75,
+          "distance_km": 8.56
+        }
+      },
+      "wave": {
+        "mean_m": 0.93,
+        "max_m": 1.15,
+        "samples": 17
+      },
+      "wind": {
+        "mean_kmh": 13.7,
+        "max_kmh": 22.5,
+        "shoreline_facing": "Norte",
+        "mean_direction_from_deg": 119.4,
+        "mean_direction_from": "SE",
+        "onshore_component_kmh": -4.7,
+        "samples": 17
+      },
+      "sargazo": {
+        "status": "sargazo-minimo",
+        "status_label": "Sargazo Mínimo",
+        "source_name": "Playa del Niño",
+        "source_id": 108,
+        "source_date": "2026-08-12T15:16",
+        "source_age_days": 108,
+        "source_url": "https://sargazo.info/cancun/playa-del-nino/",
+        "distance_km": 0.08
+      },
+      "summary": "Pronóstico de modelo; celdas usadas a 6.5 km (oleaje) y 8.6 km (viento) del punto de referencia."
+    },
+    {
+      "id": "playa-las-perlas",
+      "model_cells": {
+        "waves": {
+          "lat": 21.166667,
+          "lon": -86.75,
+          "distance_km": 5.26
+        },
+        "wind": {
+          "lat": 21.25,
+          "lon": -86.75,
+          "distance_km": 11.54
+        }
+      },
+      "wave": {
+        "mean_m": 0.93,
+        "max_m": 1.15,
+        "samples": 17
+      },
+      "wind": {
+        "mean_kmh": 13.7,
+        "max_kmh": 22.5,
+        "shoreline_facing": "Norte",
+        "mean_direction_from_deg": 119.4,
+        "mean_direction_from": "SE",
+        "onshore_component_kmh": -4.7,
+        "samples": 17
+      },
+      "sargazo": {
+        "status": "sargazo-minimo",
+        "status_label": "Sargazo Mínimo",
+        "source_name": "Playa Las Perlas",
+        "source_id": 125,
+        "source_date": "2026-09-08T09:44",
+        "source_age_days": 81,
+        "source_url": "https://sargazo.info/cancun/playa-las-perlas/",
+        "distance_km": 0.02
+      },
+      "summary": "Pronóstico de modelo; celdas usadas a 5.3 km (oleaje) y 11.5 km (viento) del punto de referencia."
+    },
+    {
       "id": "playa-langosta",
-      "name": "Playa Langosta",
-      "coordinates": {"lat": 21.135, "lon": -86.755},
-      "wave": {"mean_m": 0.86, "max_m": 0.94},
-      "wind": {"mean_kmh": 16.4},
-      "summary": "El oleaje sale un poco más alto; a cambio, el pronóstico muestra menos viento durante el periodo."
+      "model_cells": {
+        "waves": {
+          "lat": 21.166667,
+          "lon": -86.75,
+          "distance_km": 4.08
+        },
+        "wind": {
+          "lat": 21.25,
+          "lon": -86.75,
+          "distance_km": 12.13
+        }
+      },
+      "wave": {
+        "mean_m": 0.93,
+        "max_m": 1.15,
+        "samples": 17
+      },
+      "wind": {
+        "mean_kmh": 13.7,
+        "max_kmh": 22.5,
+        "shoreline_facing": "Este",
+        "mean_direction_from_deg": 119.4,
+        "mean_direction_from": "SE",
+        "onshore_component_kmh": 8.3,
+        "samples": 17
+      },
+      "sargazo": {
+        "status": "sargazo-minimo",
+        "status_label": "Sargazo Mínimo",
+        "source_name": "Playa Langosta",
+        "source_id": 18,
+        "source_date": "2026-09-14T23:28",
+        "source_age_days": 75,
+        "source_url": "https://sargazo.info/cancun/playa-langosta/",
+        "distance_km": 0.22
+      },
+      "summary": "Pronóstico de modelo; celdas usadas a 4.1 km (oleaje) y 12.1 km (viento) del punto de referencia."
+    },
+    {
+      "id": "playa-tortugas",
+      "model_cells": {
+        "waves": {
+          "lat": 21.166667,
+          "lon": -86.75,
+          "distance_km": 3.61
+        },
+        "wind": {
+          "lat": 21.25,
+          "lon": -86.75,
+          "distance_km": 12.45
+        }
+      },
+      "wave": {
+        "mean_m": 0.93,
+        "max_m": 1.15,
+        "samples": 17
+      },
+      "wind": {
+        "mean_kmh": 13.7,
+        "max_kmh": 22.5,
+        "shoreline_facing": "Este",
+        "mean_direction_from_deg": 119.4,
+        "mean_direction_from": "SE",
+        "onshore_component_kmh": 8.3,
+        "samples": 17
+      },
+      "sargazo": {
+        "status": "sargazo-minimo",
+        "status_label": "Sargazo Mínimo",
+        "source_name": "Playa Tortugas",
+        "source_id": 34,
+        "source_date": "2026-11-10T11:00",
+        "source_age_days": 18,
+        "source_url": "https://sargazo.info/cancun/playa-tortugas/",
+        "distance_km": 0.01
+      },
+      "summary": "Pronóstico de modelo; celdas usadas a 3.6 km (oleaje) y 12.4 km (viento) del punto de referencia."
+    },
+    {
+      "id": "playa-caracol",
+      "model_cells": {
+        "waves": {
+          "lat": 21.166667,
+          "lon": -86.75,
+          "distance_km": 3.21
+        },
+        "wind": {
+          "lat": 21.25,
+          "lon": -86.75,
+          "distance_km": 12.47
+        }
+      },
+      "wave": {
+        "mean_m": 0.93,
+        "max_m": 1.15,
+        "samples": 17
+      },
+      "wind": {
+        "mean_kmh": 13.7,
+        "max_kmh": 22.5,
+        "shoreline_facing": "Este",
+        "mean_direction_from_deg": 119.4,
+        "mean_direction_from": "SE",
+        "onshore_component_kmh": 8.3,
+        "samples": 17
+      },
+      "sargazo": {
+        "status": "sargazo-minimo",
+        "status_label": "Sargazo Mínimo",
+        "source_name": "Playa Caracol",
+        "source_id": 129,
+        "source_date": "2026-10-16T13:08:21",
+        "source_age_days": 43,
+        "source_url": "https://sargazo.info/cancun/playa-caracol/",
+        "distance_km": 0.2
+      },
+      "summary": "Pronóstico de modelo; celdas usadas a 3.2 km (oleaje) y 12.5 km (viento) del punto de referencia."
+    },
+    {
+      "id": "playa-gaviota-azul",
+      "model_cells": {
+        "waves": {
+          "lat": 21.166667,
+          "lon": -86.75,
+          "distance_km": 3.84
+        },
+        "wind": {
+          "lat": 21.25,
+          "lon": -86.75,
+          "distance_km": 13.09
+        }
+      },
+      "wave": {
+        "mean_m": 0.93,
+        "max_m": 1.15,
+        "samples": 17
+      },
+      "wind": {
+        "mean_kmh": 13.7,
+        "max_kmh": 22.5,
+        "shoreline_facing": "Este",
+        "mean_direction_from_deg": 119.4,
+        "mean_direction_from": "SE",
+        "onshore_component_kmh": 8.3,
+        "samples": 17
+      },
+      "sargazo": {
+        "status": "sargazo-minimo",
+        "status_label": "Sargazo Mínimo",
+        "source_name": "Playa Forum",
+        "source_id": 142,
+        "source_date": "2026-10-16T11:41",
+        "source_age_days": 43,
+        "source_url": "https://sargazo.info/cancun/playa-forum/",
+        "distance_km": 0.01
+      },
+      "summary": "Pronóstico de modelo; celdas usadas a 3.8 km (oleaje) y 13.1 km (viento) del punto de referencia."
+    },
+    {
+      "id": "playa-chac-mool",
+      "model_cells": {
+        "waves": {
+          "lat": 21.166667,
+          "lon": -86.75,
+          "distance_km": 4.24
+        },
+        "wind": {
+          "lat": 21.25,
+          "lon": -86.75,
+          "distance_km": 13.51
+        }
+      },
+      "wave": {
+        "mean_m": 0.93,
+        "max_m": 1.15,
+        "samples": 17
+      },
+      "wind": {
+        "mean_kmh": 13.7,
+        "max_kmh": 22.5,
+        "shoreline_facing": "Este",
+        "mean_direction_from_deg": 119.4,
+        "mean_direction_from": "SE",
+        "onshore_component_kmh": 8.3,
+        "samples": 17
+      },
+      "sargazo": {
+        "status": "sargazo-minimo",
+        "status_label": "Sargazo Mínimo",
+        "source_name": "Playa Chac Mool",
+        "source_id": 138,
+        "source_date": "2026-10-22T13:08:11",
+        "source_age_days": 37,
+        "source_url": "https://sargazo.info/cancun/playa-chac-mool/",
+        "distance_km": 0.04
+      },
+      "summary": "Pronóstico de modelo; celdas usadas a 4.2 km (oleaje) y 13.5 km (viento) del punto de referencia."
+    },
+    {
+      "id": "playa-marlin",
+      "model_cells": {
+        "waves": {
+          "lat": 21.083333,
+          "lon": -86.75,
+          "distance_km": 2.63
+        },
+        "wind": {
+          "lat": 21.0,
+          "lon": -86.75,
+          "distance_km": 11.6
+        }
+      },
+      "wave": {
+        "mean_m": 0.94,
+        "max_m": 1.18,
+        "samples": 17
+      },
+      "wind": {
+        "mean_kmh": 16.9,
+        "max_kmh": 28.5,
+        "shoreline_facing": "Este",
+        "mean_direction_from_deg": 116.2,
+        "mean_direction_from": "SE",
+        "onshore_component_kmh": 10.8,
+        "samples": 17
+      },
+      "sargazo": {
+        "status": "sargazo-minimo",
+        "status_label": "Sargazo Mínimo",
+        "source_name": "Playa Marlín",
+        "source_id": 143,
+        "source_date": "2026-11-10T11:32",
+        "source_age_days": 18,
+        "source_url": "https://sargazo.info/cancun/playa-marlin/",
+        "distance_km": 0.02
+      },
+      "summary": "Pronóstico de modelo; celdas usadas a 2.6 km (oleaje) y 11.6 km (viento) del punto de referencia."
     },
     {
       "id": "playa-delfines",
-      "name": "Playa Delfines",
-      "coordinates": {"lat": 21.060, "lon": -86.780},
-      "wave": {"mean_m": 0.80, "max_m": 0.88},
-      "wind": {"mean_kmh": 19.2},
-      "summary": "La primera opción si priorizas oleaje más bajo. El modelo también proyecta más viento que en Langosta."
+      "model_cells": {
+        "waves": {
+          "lat": 21.083333,
+          "lon": -86.75,
+          "distance_km": 3.98
+        },
+        "wind": {
+          "lat": 21.0,
+          "lon": -86.75,
+          "distance_km": 7.37
+        }
+      },
+      "wave": {
+        "mean_m": 0.94,
+        "max_m": 1.18,
+        "samples": 17
+      },
+      "wind": {
+        "mean_kmh": 16.9,
+        "max_kmh": 28.5,
+        "shoreline_facing": "Este",
+        "mean_direction_from_deg": 116.2,
+        "mean_direction_from": "SE",
+        "onshore_component_kmh": 10.8,
+        "samples": 17
+      },
+      "sargazo": {
+        "status": "sargazo-minimo",
+        "status_label": "Sargazo Mínimo",
+        "source_name": "Playa Delfines",
+        "source_id": 16,
+        "source_date": "2026-10-23 00:26:23",
+        "source_age_days": 36,
+        "source_url": "https://sargazo.info/cancun/playa-delfines/",
+        "distance_km": 0.14
+      },
+      "summary": "Pronóstico de modelo; celdas usadas a 4.0 km (oleaje) y 7.4 km (viento) del punto de referencia."
+    },
+    {
+      "id": "playa-coral",
+      "model_cells": {
+        "waves": {
+          "lat": 21.0,
+          "lon": -86.75,
+          "distance_km": 7.0
+        },
+        "wind": {
+          "lat": 21.0,
+          "lon": -86.75,
+          "distance_km": 7.0
+        }
+      },
+      "wave": {
+        "mean_m": 1.0,
+        "max_m": 1.25,
+        "samples": 17
+      },
+      "wind": {
+        "mean_kmh": 16.9,
+        "max_kmh": 28.5,
+        "shoreline_facing": "Este",
+        "mean_direction_from_deg": 116.2,
+        "mean_direction_from": "SE",
+        "onshore_component_kmh": 10.8,
+        "samples": 17
+      },
+      "sargazo": {
+        "status": "sargazo-minimo",
+        "status_label": "Sargazo Mínimo",
+        "source_name": "Playa Coral",
+        "source_id": 155,
+        "source_date": "2026-11-10T11:33",
+        "source_age_days": 18,
+        "source_url": "https://sargazo.info/cancun/playa-coral/",
+        "distance_km": 0.06
+      },
+      "summary": "Pronóstico de modelo; celdas usadas a 7.0 km (oleaje) y 7.0 km (viento) del punto de referencia."
     }
   ]
 }
-

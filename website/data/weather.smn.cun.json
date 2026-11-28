@@ -1,0 +1,30 @@
+{
+  "locality_code": "CUN",
+  "locality": "Cancún",
+  "municipality": "Benito Juárez",
+  "state": "Quintana Roo",
+  "kind": "municipal_hourly_forecast",
+  "source": "Servicio Meteorológico Nacional · CONAGUA",
+  "source_page": "https://smn.conagua.gob.mx/es/web-service-api",
+  "source_endpoint": "https://smn.conagua.gob.mx/tools/GUI/webservices/index.php?method=3",
+  "retrieved_at": "2026-11-28T23:17:43Z",
+  "retrieved_label": "28 nov, 18:17 h · hora de Cancún",
+  "valid_at": "2026-11-28T19:00-05:00",
+  "valid_label": "28 nov, 19:00 h",
+  "forecast_hour": 24,
+  "temperature_c": 23.3,
+  "wind_kmh": 15.1,
+  "wind_direction": "Noreste",
+  "wind_direction_deg": 59.7,
+  "wind_gust_kmh": 22.7,
+  "cloud_cover_pct": null,
+  "precipitation_mm": 0.0,
+  "precipitation_probability_pct": 0.0,
+  "relative_humidity_pct": 71.2,
+  "sky_description": "Cielo nublado",
+  "coordinates": {
+    "lat": 21.1614,
+    "lon": -86.8248
+  },
+  "notice": "Pronóstico horario para el municipio; no es una lectura en vivo de una estación ni representa condiciones puntuales de cada playa."
+}

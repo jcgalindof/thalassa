@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cristobalgalindo.com/thalassa/sitemap.xml

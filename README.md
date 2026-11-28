@@ -24,4 +24,44 @@ Comprobar qué información pública se puede obtener de forma reproducible para
 
 ## Estado
 
-Fase 1 iniciada. Los puntos de referencia y la evaluación documental de fuentes están registrados. La conexión en vivo sigue pendiente: este entorno de trabajo no pudo resolver los dominios de API durante la prueba de red. No se debe considerar validada la disponibilidad operativa hasta ejecutar las consultas desde un entorno con acceso a Internet.
+Hay scripts para descargar manualmente Copernicus Marine, GFS, el pronóstico horario municipal del SMN y reportes de sargazo. El flujo completo se ejecuta con:
+
+```bash
+python scripts/update_weather.py
+```
+
+El comando conserva los NetCDF originales en `data/raw/`, actualiza `website/data/weather.smn.cun.json` y `website/data/sargazo.cun.json` cuando responden las fuentes y genera un pronóstico en estado `draft`. Si el SMN o Sargazo.info no responden, conserva su último archivo y continúa. Para consultar únicamente el pronóstico municipal del SMN:
+
+```bash
+python scripts/fetch_smn_weather.py
+```
+
+Para consultar únicamente los reportes de Sargazo.info:
+
+```bash
+python scripts/fetch_sargazo.py
+```
+
+Para procesar NetCDF ya descargados sin volver a consultar Copernicus/GFS:
+
+```bash
+python scripts/build_weather_json.py
+```
+
+### Actualización automática cada seis horas en macOS
+
+El lanzador [refresh_weather_every_6h.sh](scripts/refresh_weather_every_6h.sh) ejecuta Copernicus/GFS, reconstruye el pronóstico por playa y después consulta el panorama municipal del SMN. Para instalarlo en el cron del usuario, abre `crontab -e` y agrega:
+
+```cron
+20 */6 * * * /bin/zsh /Volumes/External/thalassa/scripts/refresh_weather_every_6h.sh >> /tmp/thalassa-weather-cron.log 2>&1
+```
+
+Corre a las 00:20, 06:20, 12:20 y 18:20 según la zona horaria local del Mac. Comprueba la entrada con `crontab -l`. El Mac debe estar despierto y el volumen External montado; el watcher SFTP de VS Code debe estar activo para subir los JSON modificados al sitio.
+
+El flujo se ha ejecutado manualmente; todavía no está configurado como tarea programada. El panorama general de Cancún usa el pronóstico horario municipal del SMN y muestra su hora de validez; no es una observación de estación. El reporte de sargazo se asocia a la playa de referencia más cercana (hasta 1.5 km) y conserva la fecha publicada por Sargazo.info; no se debe interpretar como una observación actual si su fecha es anterior. El viento incluye dirección meteorológica derivada de U/V y una componente hacia playa calculada con la orientación costera aproximada guardada en `beaches.cun.geojson`; esa orientación debe validarse contra una línea de costa detallada. El pronóstico describe celdas de modelos globales, no condiciones medidas en cada playa ni avisos de seguridad.
+
+### Fichas de playa y Search Console
+
+`website/playa.php` renderiza la ficha individual de cada playa usando `beaches.cun.geojson`, los pronósticos y los reportes de sargazo. Apache resuelve las rutas limpias `/playa-ID/` con una sola plantilla; las solicitudes con `?playa=ID` responden con un 301 hacia la URL limpia. `website/sitemap.php` publica el sitemap dinámico en `/sitemap.xml` y toma las playas directamente del GeoJSON. `website/robots.txt` declara esa ubicación del sitemap.
+
+Después de subir los archivos al hosting, envía `https://cristobalgalindo.com/thalassa/sitemap.xml` desde la sección **Sitemaps** de Google Search Console.

@@ -1,0 +1,7 @@
+RewriteEngine On
+
+# Public beach routes are rendered by the same PHP detail page.
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^como-se-genera-este-ranking/?$ como-se-genera-este-ranking.php [L,QSA,NC]
+RewriteRule ^(playa-[a-z0-9-]+)$ $1/ [R=301,L,NE]
+RewriteRule ^(playa-[a-z0-9-]+)/?$ playa.php?playa=$1 [L,QSA,NC]

@@ -1,0 +1,267 @@
+{
+  "locality_code": "CUN",
+  "locality": "Cancún",
+  "source": "Sargazo.info · Red de Monitoreo de Sargazo",
+  "source_page": "https://sargazo.info/mapa-del-sargazo/",
+  "source_endpoint": "https://sargazo.info/wp-admin/admin-ajax.php?action=sargazo_mapa_filtros",
+  "retrieved_at": "2026-11-28T23:17:44Z",
+  "record_count": 17,
+  "notice": "Cada playa conserva la fecha publicada por la fuente. La fecha de descarga no significa que el reporte se haya actualizado ese día.",
+  "beaches": [
+    {
+      "source_id": 159,
+      "name": "Playa Ava Resort",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.010680867672043,
+        "lon": -86.81840652153338
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-10-22T11:41",
+      "source_url": "https://sargazo.info/cancun/playa-ava-resort/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/03/sargazo-en-hotel-ava-resort-cancun-400x300.webp"
+    },
+    {
+      "source_id": 147,
+      "name": "Playa Ballenas",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.0897113549812,
+        "lon": -86.76883855495144
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-10-22T11:32",
+      "source_url": "https://sargazo.info/cancun/playa-ballenas/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/Playa-Ballenas-Cancun-400x300.webp"
+    },
+    {
+      "source_id": 129,
+      "name": "Playa Caracol",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.139281575569434,
+        "lon": -86.74900512816585
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-10-16T13:08:21",
+      "source_url": "https://sargazo.info/cancun/playa-caracol/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/playa-caracol-punta-cancun-400x300.webp"
+    },
+    {
+      "source_id": 138,
+      "name": "Playa Chac Mool",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.128626928155253,
+        "lon": -86.74944944434066
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-10-22T13:08:11",
+      "source_url": "https://sargazo.info/cancun/playa-chac-mool/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/sargazo-en-playa-chac-mool-cancun-400x300.webp"
+    },
+    {
+      "source_id": 155,
+      "name": "Playa Coral",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.025423698084094,
+        "lon": -86.81228327426822
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-11-10T11:33",
+      "source_url": "https://sargazo.info/cancun/playa-coral/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/sargazo-en-playa-coral-cancun-zona-hotelera-400x300.webp"
+    },
+    {
+      "source_id": 108,
+      "name": "Playa del Niño",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.193916921901042,
+        "lon": -86.80576810308216
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-08-12T15:16",
+      "source_url": "https://sargazo.info/cancun/playa-del-nino/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/playa-del-nino-cancun-estado-del-sargazo-400x300.webp"
+    },
+    {
+      "source_id": 16,
+      "name": "Playa Delfines",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.061502993513756,
+        "lon": -86.7787481838368
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-10-23 00:26:23",
+      "source_url": "https://sargazo.info/cancun/playa-delfines/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/playa-iberostar-paraiso-riviera-maya-en-sargazo-info-400x300.jpeg"
+    },
+    {
+      "source_id": 142,
+      "name": "Playa Forum",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.13230945073638,
+        "lon": -86.7465295632259
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-10-16T11:41",
+      "source_url": "https://sargazo.info/cancun/playa-forum/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/sargazo-en-playa-gaviota-azul-en-cancun-400x300.webp"
+    },
+    {
+      "source_id": 133,
+      "name": "Playa Gaviota Azul",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.133588374085416,
+        "lon": -86.74191057016142
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-10-22T11:41",
+      "source_url": "https://sargazo.info/cancun/playa-gaviota-azul/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/sargazo-en-playa-gaviota-azul-cancun-400x300.webp"
+    },
+    {
+      "source_id": 18,
+      "name": "Playa Langosta",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.145798270792945,
+        "lon": -86.77977475532046
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-09-14T23:28",
+      "source_url": "https://sargazo.info/cancun/playa-langosta/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/playa-palancar-en-cozumel-1-400x300.jpeg"
+    },
+    {
+      "source_id": 125,
+      "name": "Playa Las Perlas",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.157161976621747,
+        "lon": -86.79949398085613
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-09-08T09:44",
+      "source_url": "https://sargazo.info/cancun/playa-las-perlas/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/sargazo-hoy-en-playa-las-perlas-cancun-400x300.webp"
+    },
+    {
+      "source_id": 143,
+      "name": "Playa Marlín",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.103346812787784,
+        "lon": -86.76320881399499
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-11-10T11:32",
+      "source_url": "https://sargazo.info/cancun/playa-marlin/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/sargazo-hoy-en-playa-marlin-cancun-400x300.webp"
+    },
+    {
+      "source_id": 34,
+      "name": "Playa Tortugas",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.139405138978315,
+        "lon": -86.76907833973833
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-11-10T11:00",
+      "source_url": "https://sargazo.info/cancun/playa-tortugas/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/IMG_3558-400x300.jpeg"
+    },
+    {
+      "source_id": 116,
+      "name": "Puerta del Mar",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.176768255689765,
+        "lon": -86.80621470193896
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-09-08T22:28",
+      "source_url": "https://sargazo.info/cancun/puerta-del-mar/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/sargazo-hoy-en-playa-puerta-del-mar-400x300.webp"
+    },
+    {
+      "source_id": 121,
+      "name": "Puerto Cancún",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.16820136727148,
+        "lon": -86.80362434568416
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-09-08T09:54",
+      "source_url": "https://sargazo.info/cancun/puerto-cancun/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/sargazo-en-playa-hotel-sls-cancun-400x300.webp"
+    },
+    {
+      "source_id": 112,
+      "name": "Puerto Juarez",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.182285551506546,
+        "lon": -86.8072584531205
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-08-12T15:32",
+      "source_url": "https://sargazo.info/cancun/puerto-juarez/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/estado-del-sargazo-en-puerto-juarez-400x300.webp"
+    },
+    {
+      "source_id": 151,
+      "name": "Punta Nizuc",
+      "municipality": "Cancún",
+      "coordinates": {
+        "lat": 21.032528845321117,
+        "lon": -86.78922212872064
+      },
+      "status": "sargazo-minimo",
+      "status_label": "Sargazo Mínimo",
+      "status_color": "#2DC653",
+      "source_date": "2026-11-10T13:08:19",
+      "source_url": "https://sargazo.info/cancun/punta-nizuc/",
+      "thumbnail_url": "https://sargazo.info/wp-content/uploads/2026/02/Sargazo-en-punta-nizuc-en-cancun-400x300.webp"
+    }
+  ]
+}
