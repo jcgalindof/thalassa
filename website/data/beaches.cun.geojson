@@ -74,7 +74,11 @@
         "photo": "img/playa-langosta.jpeg",
         "shoreline_facing_deg": 90,
         "shoreline_facing_label": "Este",
-        "shoreline_facing_note": "Orientación costera aproximada; validar con cartografía de línea de costa."
+        "shoreline_facing_note": "Orientación costera aproximada; validar con cartografía de línea de costa.",
+        "webcam": {
+          "embed_url": "https://www.youtube.com/embed/GYZs0ijxUCc?si=l7_iDPvKM4kHuA0T",
+          "source_url": "https://www.youtube.com/watch?v=GYZs0ijxUCc"
+        }
       },
       "geometry": {
         "type": "Point",
