@@ -1,10 +1,10 @@
 {
   "status": "draft",
-  "generated_at": "2026-12-01T19:09:18Z",
+  "generated_at": "2026-12-02T00:04:17Z",
   "valid_period": {
-    "start": "2026-12-01T18:00:00Z",
-    "end": "2026-12-03T18:00:00Z",
-    "label": "1 dic, 13:00–3 dic, 13:00 · hora de Cancún"
+    "start": "2026-12-02T00:00:00Z",
+    "end": "2026-12-04T00:00:00Z",
+    "label": "1 dic, 19:00–3 dic, 19:00 · hora de Cancún"
   },
   "ranking_method": "Ordenado por menor oleaje significativo promedio en los horarios comunes de ambos modelos; el viento se muestra como contexto.",
   "sources": {
@@ -28,17 +28,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.84,
-        "max_m": 1.06,
+        "mean_m": 0.9,
+        "max_m": 1.16,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 14.7,
-        "max_kmh": 21.5,
+        "mean_kmh": 15.3,
+        "max_kmh": 22.6,
         "shoreline_facing": "Norte",
-        "mean_direction_from_deg": 95.1,
+        "mean_direction_from_deg": 101.3,
         "mean_direction_from": "E",
-        "onshore_component_kmh": -1.3,
+        "onshore_component_kmh": -2.9,
         "samples": 17
       },
       "sargazo": {
@@ -68,17 +68,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.84,
-        "max_m": 1.06,
+        "mean_m": 0.9,
+        "max_m": 1.16,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 14.7,
-        "max_kmh": 21.5,
+        "mean_kmh": 15.3,
+        "max_kmh": 22.6,
         "shoreline_facing": "Norte",
-        "mean_direction_from_deg": 95.1,
+        "mean_direction_from_deg": 101.3,
         "mean_direction_from": "E",
-        "onshore_component_kmh": -1.3,
+        "onshore_component_kmh": -2.9,
         "samples": 17
       },
       "sargazo": {
@@ -108,17 +108,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.84,
-        "max_m": 1.06,
+        "mean_m": 0.9,
+        "max_m": 1.16,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 14.7,
-        "max_kmh": 21.5,
+        "mean_kmh": 15.3,
+        "max_kmh": 22.6,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 95.1,
+        "mean_direction_from_deg": 101.3,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 14.0,
+        "onshore_component_kmh": 14.5,
         "samples": 17
       },
       "sargazo": {
@@ -148,17 +148,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.84,
-        "max_m": 1.06,
+        "mean_m": 0.9,
+        "max_m": 1.16,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 14.7,
-        "max_kmh": 21.5,
+        "mean_kmh": 15.3,
+        "max_kmh": 22.6,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 95.1,
+        "mean_direction_from_deg": 101.3,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 14.0,
+        "onshore_component_kmh": 14.5,
         "samples": 17
       },
       "sargazo": {
@@ -188,17 +188,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.84,
-        "max_m": 1.06,
+        "mean_m": 0.9,
+        "max_m": 1.16,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 14.7,
-        "max_kmh": 21.5,
+        "mean_kmh": 15.3,
+        "max_kmh": 22.6,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 95.1,
+        "mean_direction_from_deg": 101.3,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 14.0,
+        "onshore_component_kmh": 14.5,
         "samples": 17
       },
       "sargazo": {
@@ -228,17 +228,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.84,
-        "max_m": 1.06,
+        "mean_m": 0.9,
+        "max_m": 1.16,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 14.7,
-        "max_kmh": 21.5,
+        "mean_kmh": 15.3,
+        "max_kmh": 22.6,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 95.1,
+        "mean_direction_from_deg": 101.3,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 14.0,
+        "onshore_component_kmh": 14.5,
         "samples": 17
       },
       "sargazo": {
@@ -268,17 +268,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.84,
-        "max_m": 1.06,
+        "mean_m": 0.9,
+        "max_m": 1.16,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 14.7,
-        "max_kmh": 21.5,
+        "mean_kmh": 15.3,
+        "max_kmh": 22.6,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 95.1,
+        "mean_direction_from_deg": 101.3,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 14.0,
+        "onshore_component_kmh": 14.5,
         "samples": 17
       },
       "sargazo": {
@@ -308,17 +308,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.85,
-        "max_m": 1.05,
+        "mean_m": 0.91,
+        "max_m": 1.16,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 17.8,
-        "max_kmh": 25.7,
+        "mean_kmh": 18.3,
+        "max_kmh": 26.6,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 94.9,
+        "mean_direction_from_deg": 99.0,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 17.0,
+        "onshore_component_kmh": 17.4,
         "samples": 17
       },
       "sargazo": {
@@ -348,17 +348,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.85,
-        "max_m": 1.05,
+        "mean_m": 0.91,
+        "max_m": 1.16,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 17.8,
-        "max_kmh": 25.7,
+        "mean_kmh": 18.3,
+        "max_kmh": 26.6,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 94.9,
+        "mean_direction_from_deg": 99.0,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 17.0,
+        "onshore_component_kmh": 17.4,
         "samples": 17
       },
       "sargazo": {
@@ -388,17 +388,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.9,
-        "max_m": 1.08,
+        "mean_m": 0.96,
+        "max_m": 1.19,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 17.8,
-        "max_kmh": 25.7,
+        "mean_kmh": 18.3,
+        "max_kmh": 26.6,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 94.9,
+        "mean_direction_from_deg": 99.0,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 17.0,
+        "onshore_component_kmh": 17.4,
         "samples": 17
       },
       "sargazo": {
