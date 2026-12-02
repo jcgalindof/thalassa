@@ -1,10 +1,10 @@
 {
   "status": "draft",
-  "generated_at": "2026-12-02T00:04:17Z",
+  "generated_at": "2026-12-02T14:58:32Z",
   "valid_period": {
-    "start": "2026-12-02T00:00:00Z",
-    "end": "2026-12-04T00:00:00Z",
-    "label": "1 dic, 19:00–3 dic, 19:00 · hora de Cancún"
+    "start": "2026-12-02T12:00:00Z",
+    "end": "2026-12-04T12:00:00Z",
+    "label": "2 dic, 07:00–4 dic, 07:00 · hora de Cancún"
   },
   "ranking_method": "Ordenado por menor oleaje significativo promedio en los horarios comunes de ambos modelos; el viento se muestra como contexto.",
   "sources": {
@@ -28,17 +28,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.9,
-        "max_m": 1.16,
+        "mean_m": 0.98,
+        "max_m": 1.18,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 15.3,
-        "max_kmh": 22.6,
+        "mean_kmh": 17.3,
+        "max_kmh": 22.7,
         "shoreline_facing": "Norte",
-        "mean_direction_from_deg": 101.3,
+        "mean_direction_from_deg": 108.3,
         "mean_direction_from": "E",
-        "onshore_component_kmh": -2.9,
+        "onshore_component_kmh": -5.2,
         "samples": 17
       },
       "sargazo": {
@@ -47,7 +47,7 @@
         "source_name": "Playa del Niño",
         "source_id": 108,
         "source_date": "2026-08-12T15:16",
-        "source_age_days": 111,
+        "source_age_days": 112,
         "source_url": "https://sargazo.info/cancun/playa-del-nino/",
         "distance_km": 0.08
       },
@@ -68,17 +68,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.9,
-        "max_m": 1.16,
+        "mean_m": 0.98,
+        "max_m": 1.18,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 15.3,
-        "max_kmh": 22.6,
+        "mean_kmh": 17.3,
+        "max_kmh": 22.7,
         "shoreline_facing": "Norte",
-        "mean_direction_from_deg": 101.3,
+        "mean_direction_from_deg": 108.3,
         "mean_direction_from": "E",
-        "onshore_component_kmh": -2.9,
+        "onshore_component_kmh": -5.2,
         "samples": 17
       },
       "sargazo": {
@@ -87,7 +87,7 @@
         "source_name": "Playa Las Perlas",
         "source_id": 125,
         "source_date": "2026-09-08T09:44",
-        "source_age_days": 84,
+        "source_age_days": 85,
         "source_url": "https://sargazo.info/cancun/playa-las-perlas/",
         "distance_km": 0.02
       },
@@ -108,17 +108,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.9,
-        "max_m": 1.16,
+        "mean_m": 0.98,
+        "max_m": 1.18,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 15.3,
-        "max_kmh": 22.6,
+        "mean_kmh": 17.3,
+        "max_kmh": 22.7,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 101.3,
+        "mean_direction_from_deg": 108.3,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 14.5,
+        "onshore_component_kmh": 15.9,
         "samples": 17
       },
       "sargazo": {
@@ -127,7 +127,7 @@
         "source_name": "Playa Langosta",
         "source_id": 18,
         "source_date": "2026-09-14T23:28",
-        "source_age_days": 78,
+        "source_age_days": 79,
         "source_url": "https://sargazo.info/cancun/playa-langosta/",
         "distance_km": 0.22
       },
@@ -148,17 +148,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.9,
-        "max_m": 1.16,
+        "mean_m": 0.98,
+        "max_m": 1.18,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 15.3,
-        "max_kmh": 22.6,
+        "mean_kmh": 17.3,
+        "max_kmh": 22.7,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 101.3,
+        "mean_direction_from_deg": 108.3,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 14.5,
+        "onshore_component_kmh": 15.9,
         "samples": 17
       },
       "sargazo": {
@@ -167,7 +167,7 @@
         "source_name": "Playa Tortugas",
         "source_id": 34,
         "source_date": "2026-11-10T11:00",
-        "source_age_days": 21,
+        "source_age_days": 22,
         "source_url": "https://sargazo.info/cancun/playa-tortugas/",
         "distance_km": 0.01
       },
@@ -188,17 +188,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.9,
-        "max_m": 1.16,
+        "mean_m": 0.98,
+        "max_m": 1.18,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 15.3,
-        "max_kmh": 22.6,
+        "mean_kmh": 17.3,
+        "max_kmh": 22.7,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 101.3,
+        "mean_direction_from_deg": 108.3,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 14.5,
+        "onshore_component_kmh": 15.9,
         "samples": 17
       },
       "sargazo": {
@@ -207,7 +207,7 @@
         "source_name": "Playa Caracol",
         "source_id": 129,
         "source_date": "2026-10-16T13:08:21",
-        "source_age_days": 46,
+        "source_age_days": 47,
         "source_url": "https://sargazo.info/cancun/playa-caracol/",
         "distance_km": 0.2
       },
@@ -228,17 +228,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.9,
-        "max_m": 1.16,
+        "mean_m": 0.98,
+        "max_m": 1.18,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 15.3,
-        "max_kmh": 22.6,
+        "mean_kmh": 17.3,
+        "max_kmh": 22.7,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 101.3,
+        "mean_direction_from_deg": 108.3,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 14.5,
+        "onshore_component_kmh": 15.9,
         "samples": 17
       },
       "sargazo": {
@@ -247,7 +247,7 @@
         "source_name": "Playa Forum",
         "source_id": 142,
         "source_date": "2026-10-16T11:41",
-        "source_age_days": 46,
+        "source_age_days": 47,
         "source_url": "https://sargazo.info/cancun/playa-forum/",
         "distance_km": 0.01
       },
@@ -268,17 +268,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.9,
-        "max_m": 1.16,
+        "mean_m": 0.98,
+        "max_m": 1.18,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 15.3,
-        "max_kmh": 22.6,
+        "mean_kmh": 17.3,
+        "max_kmh": 22.7,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 101.3,
+        "mean_direction_from_deg": 108.3,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 14.5,
+        "onshore_component_kmh": 15.9,
         "samples": 17
       },
       "sargazo": {
@@ -287,7 +287,7 @@
         "source_name": "Playa Chac Mool",
         "source_id": 138,
         "source_date": "2026-10-22T13:08:11",
-        "source_age_days": 40,
+        "source_age_days": 41,
         "source_url": "https://sargazo.info/cancun/playa-chac-mool/",
         "distance_km": 0.04
       },
@@ -308,17 +308,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.91,
-        "max_m": 1.16,
+        "mean_m": 0.99,
+        "max_m": 1.19,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 18.3,
-        "max_kmh": 26.6,
+        "mean_kmh": 20.8,
+        "max_kmh": 27.5,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 99.0,
+        "mean_direction_from_deg": 106.1,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 17.4,
+        "onshore_component_kmh": 19.2,
         "samples": 17
       },
       "sargazo": {
@@ -327,7 +327,7 @@
         "source_name": "Playa Marlín",
         "source_id": 143,
         "source_date": "2026-11-10T11:32",
-        "source_age_days": 21,
+        "source_age_days": 22,
         "source_url": "https://sargazo.info/cancun/playa-marlin/",
         "distance_km": 0.02
       },
@@ -348,17 +348,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.91,
-        "max_m": 1.16,
+        "mean_m": 0.99,
+        "max_m": 1.19,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 18.3,
-        "max_kmh": 26.6,
+        "mean_kmh": 20.8,
+        "max_kmh": 27.5,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 99.0,
+        "mean_direction_from_deg": 106.1,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 17.4,
+        "onshore_component_kmh": 19.2,
         "samples": 17
       },
       "sargazo": {
@@ -367,7 +367,7 @@
         "source_name": "Playa Delfines",
         "source_id": 16,
         "source_date": "2026-10-23 00:26:23",
-        "source_age_days": 39,
+        "source_age_days": 40,
         "source_url": "https://sargazo.info/cancun/playa-delfines/",
         "distance_km": 0.14
       },
@@ -388,17 +388,17 @@
         }
       },
       "wave": {
-        "mean_m": 0.96,
-        "max_m": 1.19,
+        "mean_m": 1.03,
+        "max_m": 1.23,
         "samples": 17
       },
       "wind": {
-        "mean_kmh": 18.3,
-        "max_kmh": 26.6,
+        "mean_kmh": 20.8,
+        "max_kmh": 27.5,
         "shoreline_facing": "Este",
-        "mean_direction_from_deg": 99.0,
+        "mean_direction_from_deg": 106.1,
         "mean_direction_from": "E",
-        "onshore_component_kmh": 17.4,
+        "onshore_component_kmh": 19.2,
         "samples": 17
       },
       "sargazo": {
@@ -407,7 +407,7 @@
         "source_name": "Playa Coral",
         "source_id": 155,
         "source_date": "2026-11-10T11:33",
-        "source_age_days": 21,
+        "source_age_days": 22,
         "source_url": "https://sargazo.info/cancun/playa-coral/",
         "distance_km": 0.06
       },
