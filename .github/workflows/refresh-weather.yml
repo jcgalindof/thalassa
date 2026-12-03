@@ -1,0 +1,72 @@
+name: Refresh weather
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    name: Generate and validate JSON
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out Thalassa
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-weather.txt
+
+      - name: Install weather dependencies
+        run: python -m pip install -r requirements-weather.txt
+
+      - name: Download and build weather data
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: |
+          if [[ -z "$COPERNICUSMARINE_SERVICE_USERNAME" || -z "$COPERNICUSMARINE_SERVICE_PASSWORD" ]]; then
+            echo '::error::Faltan los secretos de Copernicus Marine en GitHub Actions.'
+            exit 1
+          fi
+          python scripts/update_weather.py
+
+      - name: Validate generated data
+        run: |
+          python scripts/validate_weather_json.py
+          if git diff --quiet -- website/data/weather.cun.json; then
+            echo '::error::La ejecución no generó un pronóstico nuevo.'
+            exit 1
+          fi
+          unexpected_changes=$(git status --porcelain=v1 -- . \
+            ':!website/data/weather.cun.json' \
+            ':!website/data/weather.smn.cun.json' \
+            ':!website/data/sargazo.cun.json')
+          if [[ -n "$unexpected_changes" ]]; then
+            echo '::error::El actualizador modificó archivos fuera de los tres JSON esperados.'
+            exit 1
+          fi
+          if git diff --quiet -- website/data/weather.smn.cun.json; then
+            echo '::warning::SMN conservó el pronóstico anterior.'
+          fi
+          if git diff --quiet -- website/data/sargazo.cun.json; then
+            echo '::warning::Sargazo.info conservó el reporte anterior.'
+          fi
+
+      - name: Upload preview JSON
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: thalassa-weather-json
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            website/data/weather.cun.json
+            website/data/weather.smn.cun.json
+            website/data/sargazo.cun.json
