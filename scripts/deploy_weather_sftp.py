@@ -27,7 +27,14 @@ SFTP_ENV = ("SFTP_HOST", "SFTP_USERNAME", "SFTP_PASSWORD", "SFTP_REMOTE_PATH", "
 
 def read_public(name: str) -> bytes:
     url = f"{PUBLIC_DATA}{name}?check={uuid4().hex}"
-    request = Request(url, headers={"Cache-Control": "no-cache"})
+    request = Request(
+        url,
+        headers={
+            "Accept": "application/json",
+            "Cache-Control": "no-cache",
+            "User-Agent": "Thalassa-GitHub-Actions/1.0",
+        },
+    )
     with urlopen(request, timeout=15) as response:
         if response.geturl() != url:
             raise ValueError(f"La URL pública de {name} redirige fuera de su destino previsto.")
