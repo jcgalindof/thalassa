@@ -2,13 +2,26 @@ name: Refresh weather
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Preview, check DreamHost, or publish the validated JSON
+        type: choice
+        options:
+          - preview
+          - check
+          - publish
+        default: preview
 
 permissions:
   contents: read
 
+concurrency:
+  group: thalassa-weather
+  cancel-in-progress: false
+
 jobs:
-  preview:
-    name: Generate and validate JSON
+  weather:
+    name: Thalassa weather
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -25,9 +38,11 @@ jobs:
           cache-dependency-path: requirements-weather.txt
 
       - name: Install weather dependencies
+        if: inputs.mode != 'check'
         run: python -m pip install -r requirements-weather.txt
 
       - name: Download and build weather data
+        if: inputs.mode != 'check'
         env:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
@@ -39,6 +54,7 @@ jobs:
           python scripts/update_weather.py
 
       - name: Validate generated data
+        if: inputs.mode != 'check'
         run: |
           python scripts/validate_weather_json.py
           if git diff --quiet -- website/data/weather.cun.json; then
@@ -61,6 +77,7 @@ jobs:
           fi
 
       - name: Upload preview JSON
+        if: inputs.mode != 'check'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: thalassa-weather-json
@@ -70,3 +87,18 @@ jobs:
             website/data/weather.cun.json
             website/data/weather.smn.cun.json
             website/data/sargazo.cun.json
+
+      - name: Install SFTP client
+        if: inputs.mode == 'check' || inputs.mode == 'publish'
+        run: python -m pip install 'paramiko==5.1.0'
+
+      - name: Check or publish on DreamHost
+        if: inputs.mode == 'check' || inputs.mode == 'publish'
+        env:
+          THALASSA_MODE: ${{ inputs.mode }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_REMOTE_PATH: ${{ secrets.SFTP_REMOTE_PATH }}
+          SFTP_KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
+        run: python scripts/deploy_weather_sftp.py "$THALASSA_MODE"
