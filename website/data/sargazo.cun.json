@@ -4,7 +4,7 @@
   "source": "Sargazo.info · Red de Monitoreo de Sargazo",
   "source_page": "https://sargazo.info/mapa-del-sargazo/",
   "source_endpoint": "https://sargazo.info/wp-admin/admin-ajax.php?action=sargazo_mapa_filtros",
-  "retrieved_at": "2026-12-03T01:58:44Z",
+  "retrieved_at": "2026-12-03T15:51:02Z",
   "record_count": 17,
   "notice": "Cada playa conserva la fecha publicada por la fuente. La fecha de descarga no significa que el reporte se haya actualizado ese día.",
   "beaches": [
