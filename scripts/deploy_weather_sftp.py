@@ -19,7 +19,8 @@ from validate_weather_json import DATA, main as validate_json, timestamp
 
 
 FILES = ("weather.cun.json", "weather.smn.cun.json", "sargazo.cun.json")
-PUBLIC_DATA = "https://thalassa.cristobalgalindo.com/data/"
+PUBLIC_HOST = "thalassa.cristobalgalindo.com"
+PUBLIC_DATA = f"https://{PUBLIC_HOST}/data/"
 MAX_FILE_BYTES = 4 * 1024 * 1024
 SFTP_ENV = ("SFTP_HOST", "SFTP_USERNAME", "SFTP_PASSWORD", "SFTP_REMOTE_PATH", "SFTP_KNOWN_HOSTS")
 
@@ -48,6 +49,21 @@ def verify_destination(sftp: paramiko.SFTPClient) -> dict[str, bytes]:
             raise ValueError(f"El archivo SFTP {name} difiere del publicado en el subdominio.")
         previous[name] = content
     return previous
+
+
+def enter_data_directory(sftp: paramiko.SFTPClient, remote_path: str) -> None:
+    sftp.chdir(remote_path)
+    base = PurePosixPath(sftp.getcwd())
+    if base.name == "data":
+        return
+    # DreamHost users can start at the website directory or their home directory.
+    for candidate in (base / PUBLIC_HOST / "data", base / "data"):
+        try:
+            sftp.chdir(str(candidate))
+            return
+        except FileNotFoundError:
+            continue
+    raise ValueError("No encontré la carpeta data del subdominio dentro de SFTP_REMOTE_PATH.")
 
 
 def put(sftp: paramiko.SFTPClient, name: str, content: bytes) -> None:
@@ -142,9 +158,7 @@ def main() -> None:
         )
         with ssh.open_sftp() as sftp:
             sftp.get_channel().settimeout(15)
-            sftp.chdir(remote_path)
-            if PurePosixPath(sftp.getcwd()).name != "data":
-                raise ValueError("SFTP_REMOTE_PATH debe apuntar a la carpeta data del subdominio.")
+            enter_data_directory(sftp, remote_path)
             previous = verify_destination(sftp)
             print("SFTP verificado. Los tres JSON remotos coinciden con el subdominio.", flush=True)
             if args.mode == "publish":
