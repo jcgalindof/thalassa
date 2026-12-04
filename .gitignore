@@ -11,4 +11,4 @@ data/raw/
 .vscode
 settings.json
 sftp.json
-
+.gitignore
