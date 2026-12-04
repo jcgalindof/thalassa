@@ -2,8 +2,7 @@ name: Refresh weather
 
 on:
   schedule:
-  - cron: "20 * * * *"
-    timezone: "America/Cancun"
+  - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       mode:
