@@ -2,7 +2,7 @@ name: Refresh weather
 
 on:
   schedule:
-  - cron: "50 * * * *"
+  - cron: "23 */2 * * *"
   workflow_dispatch:
     inputs:
       mode:
