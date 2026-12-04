@@ -2,6 +2,8 @@
 
 POC de información marino-costera para playas de Cancún. El primer alcance compara Playa Langosta y Playa Delfines con viento y variables marinas, y deja trazables la fuente, ubicación, hora y resolución de cada dato.
 
+[Consultar Thalassa](https://thalassa.cristobalgalindo.com/)
+
 ## Objetivo del primer POC
 
 Comprobar qué información pública se puede obtener de forma reproducible para dos playas con exposiciones distintas, cómo cambia el pronóstico por ubicación y qué límites impone la resolución de los modelos. El POC describe condiciones; no declara que una playa sea segura para nadar ni sustituye banderas, Protección Civil o avisos oficiales.
@@ -17,55 +19,49 @@ Comprobar qué información pública se puede obtener de forma reproducible para
 
 ## Estructura
 
-- `data/beaches.geojson`: puntos de referencia iniciales.
-- `docs/data-sources.md`: evaluación y estado de validación de fuentes.
-- `src/`: adaptadores y lógica del POC (por construir).
-- `app/`: interfaz (por construir).
+- `website/data/beaches.cun.geojson` contiene los puntos de referencia de las playas.
+- `docs/data-sources.md` documenta la evaluación de las fuentes y su estado de validación.
+- `scripts/` contiene la descarga, la normalización, la validación y la publicación de datos.
+- `website/` contiene la interfaz PHP y los JSON que lee el sitio.
 
-## Estado
+## Actualización y despliegue
 
-Hay scripts para descargar Copernicus Marine, GFS, el pronóstico horario municipal del SMN y reportes de sargazo. El flujo recomendado, con respaldo de los JSON en Git, se ejecuta con:
+El workflow [Refresh weather](.github/workflows/refresh-weather.yml) corre en un runner de GitHub. Descarga el oleaje de Copernicus Marine, el viento de GFS, el pronóstico municipal del SMN y los reportes de Sargazo.info. Valida `weather.cun.json`, `weather.smn.cun.json` y `sargazo.cun.json`, los publica por SFTP en DreamHost y comprueba el resultado por HTTPS. La actualización funciona con la Mac apagada.
 
-```bash
-python scripts/refresh_weather_with_git.py
-```
+El horario en `main` está configurado para el minuto **50 de cada hora** (`50 * * * *`). Las corridas programadas usan el modo `publish` y aparecen como `schedule` en el [historial de Actions](https://github.com/jcgalindof/thalassa/actions/workflows/refresh-weather.yml?query=event%3Aschedule).
 
-Antes de actualizar, guarda y sube a GitHub un snapshot de los archivos JSON del sitio. Después ejecuta la cadena de descarga y, si termina correctamente, guarda y sube los JSON nuevos en otro commit. Si la cadena falla, restaura los JSON al snapshot anterior. Los NetCDF originales se conservan localmente en `data/raw/` y no se agregan a Git. El comando actualiza `website/data/weather.smn.cun.json` y `website/data/sargazo.cun.json` cuando responden las fuentes y genera un pronóstico en estado `draft`; si el SMN o Sargazo.info no responden, conserva su último archivo y continúa.
+### Ejecutarlo manualmente
 
-El repositorio debe tener configurado el remoto y la rama debe poder subirse con `git push`. El lanzador solo prepara estos tres JSON: `weather.cun.json`, `weather.smn.cun.json` y `sargazo.cun.json`; si hay otros archivos ya preparados para commit, se detiene para no incluir cambios ajenos. Para ejecutar la actualización sin snapshots automáticos de Git, usa `python scripts/update_weather.py`.
+En [Actions → Refresh weather](https://github.com/jcgalindof/thalassa/actions/workflows/refresh-weather.yml), abre **Run workflow** y elige un modo.
 
-Para consultar únicamente el pronóstico municipal del SMN:
+- `publish` genera, valida, publica y comprueba los tres JSON. Es el modo predeterminado.
+- `preview` genera y valida los JSON y los deja como un artefacto descargable durante siete días.
+- `check` verifica por SFTP que el servidor y la carpeta corresponden al subdominio y compara sus archivos con los JSON públicos.
 
-```bash
-python scripts/fetch_smn_weather.py
-```
+### Configuración de GitHub Actions
 
-Para consultar únicamente los reportes de Sargazo.info:
+El workflow usa los secretos `COPERNICUSMARINE_SERVICE_USERNAME` y `COPERNICUSMARINE_SERVICE_PASSWORD` para Copernicus, y `SFTP_HOST`, `SFTP_USERNAME`, `SFTP_PASSWORD`, `SFTP_REMOTE_PATH` y `SFTP_KNOWN_HOSTS` para DreamHost. El usuario SFTP pertenece al subdominio de Thalassa. `SFTP_KNOWN_HOSTS` contiene la entrada verificada del servidor SSH.
 
-```bash
-python scripts/fetch_sargazo.py
-```
+El workflow guarda los JSON generados como artefactos en Actions. Los NetCDF se escriben en `data/raw/` durante la corrida. La publicación se limita a los tres JSON y verifica sus fechas antes de sustituir los archivos del hosting.
 
-Para procesar NetCDF ya descargados sin volver a consultar Copernicus/GFS:
+### Desarrollo local
+
+Para generar los JSON en una copia local, usa Python 3.12, instala las dependencias y configura el acceso a Copernicus Marine.
 
 ```bash
-python scripts/build_weather_json.py
+python -m pip install -r requirements-weather.txt
+python scripts/update_weather.py
+python scripts/validate_weather_json.py
 ```
 
-### Actualización automática cada seis horas en macOS
+Para tareas puntuales, `scripts/fetch_smn_weather.py` consulta el SMN, `scripts/fetch_sargazo.py` consulta Sargazo.info y `scripts/build_weather_json.py` procesa NetCDF ya descargados. El lanzador `scripts/refresh_weather_with_git.py` conserva el flujo local con snapshots en Git.
 
-El lanzador [refresh_weather_every_6h.sh](scripts/refresh_weather_every_6h.sh) usa el mismo flujo con snapshots de Git, también consulta sargazo y puede reenviar los argumentos de `update_weather.py`. Para instalarlo en el cron del usuario, abre `crontab -e` y agrega:
+## Interpretación de los datos
 
-```cron
-20 */6 * * * /bin/zsh /Volumes/External/thalassa/scripts/refresh_weather_every_6h.sh >> /tmp/thalassa-weather-cron.log 2>&1
-```
+El panorama general de Cancún muestra la hora de validez del pronóstico municipal del SMN. Cada reporte de sargazo se asocia a la playa de referencia más cercana (hasta 1.5 km) y conserva la fecha publicada por Sargazo.info. El viento incluye la dirección meteorológica derivada de U/V y una componente hacia playa basada en la orientación costera aproximada de `beaches.cun.geojson`. El oleaje y el viento representan celdas de modelos globales.
 
-Corre a las 00:20, 06:20, 12:20 y 18:20 según la zona horaria local del Mac. Comprueba la entrada con `crontab -l`. El Mac debe estar despierto y el volumen External montado; el watcher SFTP de VS Code debe estar activo para subir los JSON modificados al sitio.
-
-El flujo se ha ejecutado manualmente; todavía no está configurado como tarea programada. El panorama general de Cancún usa el pronóstico horario municipal del SMN y muestra su hora de validez; no es una observación de estación. El reporte de sargazo se asocia a la playa de referencia más cercana (hasta 1.5 km) y conserva la fecha publicada por Sargazo.info; no se debe interpretar como una observación actual si su fecha es anterior. El viento incluye dirección meteorológica derivada de U/V y una componente hacia playa calculada con la orientación costera aproximada guardada en `beaches.cun.geojson`; esa orientación debe validarse contra una línea de costa detallada. El pronóstico describe celdas de modelos globales, no condiciones medidas en cada playa ni avisos de seguridad.
-
-### Fichas de playa y Search Console
+## Fichas de playa y Search Console
 
 `website/playa.php` renderiza la ficha individual de cada playa usando `beaches.cun.geojson`, los pronósticos y los reportes de sargazo. Apache resuelve las rutas limpias `/playa-ID/` con una sola plantilla; las solicitudes con `?playa=ID` responden con un 301 hacia la URL limpia. `website/sitemap.php` publica el sitemap dinámico en `/sitemap.xml` y toma las playas directamente del GeoJSON. `website/robots.txt` declara esa ubicación del sitemap.
 
-Después de subir los archivos al hosting, envía `https://cristobalgalindo.com/thalassa/sitemap.xml` desde la sección **Sitemaps** de Google Search Console.
+El sitemap público está en [thalassa.cristobalgalindo.com/sitemap.xml](https://thalassa.cristobalgalindo.com/sitemap.xml). Antes de enviarlo en **Sitemaps** de Google Search Console, comprueba que sus enlaces, las etiquetas canónicas y la referencia de `robots.txt` usen el subdominio.
