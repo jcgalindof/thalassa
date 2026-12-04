@@ -8,4 +8,7 @@ build/
 data/raw/
 *.log
 .vscode/
-.vscode 
+.vscode
+settings.json
+sftp.json
+
