@@ -64,7 +64,7 @@ $basePath = rtrim(str_replace('\\', '/', dirname((string)($_SERVER['SCRIPT_NAME'
 if (is_string($requestUriPath) && preg_match('~^(.*?)/playa-[a-z0-9-]+/?$~', $requestUriPath, $matches)) {
     $basePath = $matches[1];
 }
-$baseUrl = 'https://cristobalgalindo.com' . $basePath . '/';
+$baseUrl = 'https://thalassa.cristobalgalindo.com' . $basePath . '/';
 $canonical = $id !== '' ? $baseUrl . rawurlencode($id) . '/' : $baseUrl;
 $photo = is_string($properties['photo'] ?? null) ? $properties['photo'] : null;
 $photoUrl = $photo !== null ? $baseUrl . ltrim($photo, '/') : null;
@@ -167,7 +167,19 @@ $generatedAt = (string) ($weather['generated_at'] ?? $tr('Sin fecha','No date'))
 </div>
 </section>
 <?php if (is_array($webcam) && is_string($webcam['embed_url'] ?? null)): ?><section class="section webcam"><h2><?= $escape($webcamTitle) ?></h2><iframe class="webcam-frame" src="<?= $escape($webcam['embed_url']) ?>" title="<?= $escape($webcamTitle) ?>" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p class="note"><?= $tr('La transmisión se aloja en YouTube; su disponibilidad depende del canal.','The stream is hosted on YouTube; availability depends on the channel.') ?><?php if (is_string($webcam['source_url'] ?? null)): ?> <a href="<?= $escape($webcam['source_url']) ?>" target="_blank" rel="noopener noreferrer"><?= $tr('Abrir en YouTube','Open on YouTube') ?></a><?php endif; ?></p></section><?php endif; ?>
-<?php if (is_array($cityWeather) && isset($cityWeather['valid_label'])): ?><section class="section"><h2><?= $tr('Panorama general de Cancún','Cancun weather overview') ?></h2><p><?= $tr('Pronóstico municipal del SMN/CONAGUA válido:','SMN/CONAGUA municipal forecast valid:') ?> <?= $escape($dateText($cityWeather['valid_label'])) ?>.</p><?php if (is_numeric($cityWeather['temperature_c'] ?? null)): ?><p><?= $tr('Temperatura:','Temperature:') ?> <?= number_format((float)$cityWeather['temperature_c'], 1) ?> °C</p><?php endif; ?><?php if (is_numeric($cityWeather['wind_kmh'] ?? null)): ?><p><?= $tr('Viento:','Wind:') ?> <?= $escape($directionText($cityWeather['wind_direction'] ?? '')) ?> <?= number_format((float)$cityWeather['wind_kmh'], 1) ?> km/h</p><?php endif; ?><?php if (is_numeric($cityWeather['cloud_cover_pct'] ?? null)): ?><p><?= $tr('Nubosidad:','Cloud cover:') ?> <?= number_format((float)$cityWeather['cloud_cover_pct'], 0) ?> %</p><?php endif; ?></section><?php endif; ?>
+<?php if (is_array($cityWeather) && isset($cityWeather['valid_label'])):
+    $cityWeatherRetrieved = $dateText($cityWeather['retrieved_label'] ?? $cityWeather['retrieved_at'] ?? '');
+?>
+<section class="section">
+<h2><?= $tr('Panorama general de Cancún','Cancun weather overview') ?></h2>
+<p><?= $tr('Pronóstico municipal del SMN/CONAGUA.','SMN/CONAGUA municipal forecast.') ?></p>
+<?php if ($cityWeatherRetrieved !== ''): ?><p><?= $tr('Consultado en el SMN','Retrieved from SMN') ?> · <?= $escape($cityWeatherRetrieved) ?></p><?php endif; ?>
+<?php if (is_numeric($cityWeather['temperature_c'] ?? null)): ?><p><?= $tr('Temperatura:','Temperature:') ?> <?= number_format((float)$cityWeather['temperature_c'], 1) ?> °C</p><?php endif; ?>
+<?php if (is_numeric($cityWeather['wind_kmh'] ?? null)): ?><p><?= $tr('Viento:','Wind:') ?> <?= $escape($directionText($cityWeather['wind_direction'] ?? '')) ?> <?= number_format((float)$cityWeather['wind_kmh'], 1) ?> km/h</p><?php endif; ?>
+<?php if (is_numeric($cityWeather['cloud_cover_pct'] ?? null)): ?><p><?= $tr('Nubosidad:','Cloud cover:') ?> <?= number_format((float)$cityWeather['cloud_cover_pct'], 0) ?> %</p><?php endif; ?>
+<p><?= $tr('Hora de referencia del pronóstico','Forecast reference time') ?> · <?= $escape($dateText($cityWeather['valid_label'])) ?></p>
+</section>
+<?php endif; ?>
 <section class="section"><h2><?= $tr('Ubicación y alcance','Location and scope') ?></h2><p><?= $escape($properties['city'] ?? 'Cancún') ?>, <?= $escape($properties['state'] ?? 'Quintana Roo') ?>.</p><?php if (is_array($feature['geometry']['coordinates'] ?? null)): ?><p><?= $tr('Coordenadas de referencia:','Reference coordinates:') ?> <?= number_format((float)$feature['geometry']['coordinates'][1], 5) ?>, <?= number_format((float)$feature['geometry']['coordinates'][0], 5) ?>.</p><?php endif; ?><p><?= $tr('Oleaje y viento son pronósticos de modelos en celdas cercanas; no son mediciones en la playa ni sustituyen avisos oficiales.','Waves and wind are model forecasts from nearby grid cells; they are not beach measurements and do not replace official advisories.') ?></p><p><?= $tr('Fuentes:','Sources:') ?> <?= $escape($weather['sources']['waves'] ?? 'Copernicus Marine') ?> <?= $tr('y','and') ?> <?= $escape($weather['sources']['wind'] ?? 'Unidata / GFS') ?>.</p></section>
 </main>
 <footer class="shell footer"><span><strong>THALASSA</strong> · <?= $tr('Información marino-costera','Coastal information') ?></span><a href="<?= $escape($baseUrl . '?lang=' . $lang) ?>"><?= $tr('Ver ranking de playas','View beach ranking') ?></a><span><?= $tr('Pronóstico de modelos · no usar como aviso de seguridad','Model forecast · not a safety advisory') ?></span></footer>

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 header('Content-Type: application/xml; charset=UTF-8');
-$baseUrl = 'https://cristobalgalindo.com/thalassa/';
+$baseUrl = 'https://thalassa.cristobalgalindo.com/';
 $catalogPath = __DIR__ . '/data/beaches.cun.geojson';
 $catalog = is_file($catalogPath) ? json_decode((string) file_get_contents($catalogPath), true) : null;
 $urls = [$baseUrl, $baseUrl . 'como-se-genera-este-ranking/'];

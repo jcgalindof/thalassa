@@ -129,7 +129,7 @@ $skyDescription = $lang === 'en' ? match (mb_strtolower($skyDescription, 'UTF-8'
 <!doctype html>
 <html lang="<?= $lang === 'en' ? 'en' : 'es-MX' ?>">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=G-EN9JHYKEP3"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5PBPWPZ5"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -175,9 +175,14 @@ $skyDescription = $lang === 'en' ? match (mb_strtolower($skyDescription, 'UTF-8'
 <h1><?= $tr('¿A qué playa<br>voy hoy?','Which beach<br>should I visit?') ?></h1><p class="tagline"><?= $tr('A ustedes les gusta la playa.','You like the beach.') ?><br><em><?= $tr('A mí me gustan los datos.','I like the data.') ?></em></p>
 <div class="meta"><?= $tr('Datos generados:','Data generated:') ?> <strong><?= $e($payload['generated_at'] ?? $tr('Sin fecha','No date')) ?></strong> · <?= $tr('Periodo:','Period:') ?> <?= $e($dateText($payload['valid_period']['label'] ?? $tr('No disponible','Unavailable'))) ?></div>
 </div>
-<?php if (is_array($cityWeather) && isset($cityWeather['valid_label'])): ?>
+<?php if (is_array($cityWeather) && isset($cityWeather['valid_label'])):
+    $cityWeatherRetrieved = $dateText($cityWeather['retrieved_label'] ?? $cityWeather['retrieved_at'] ?? '');
+?>
 <section class="city-weather" aria-label="<?= $e($tr('Pronóstico general para Cancún','General forecast for Cancun')) ?>">
-<div class="city-weather-head"><div class="city-weather-heading"><div class="city-weather-source"><?= $tr('PRONÓSTICO MUNICIPAL','MUNICIPAL FORECAST') ?> · SMN / CONAGUA</div><div class="city-weather-title"><?= $tr('Panorama general de Cancún','Cancun weather overview') ?></div></div><div class="city-weather-time"><?= $tr('Válido:','Valid:') ?> <?= $e($dateText($cityWeather['valid_label'])) ?></div></div>
+<div class="city-weather-head">
+<div class="city-weather-heading"><div class="city-weather-source"><?= $tr('PRONÓSTICO MUNICIPAL','MUNICIPAL FORECAST') ?> · SMN / CONAGUA</div><div class="city-weather-title"><?= $tr('Panorama general de Cancún','Cancun weather overview') ?></div></div>
+<?php if ($cityWeatherRetrieved !== ''): ?><div class="city-weather-time"><?= $tr('Consultado en el SMN','Retrieved from SMN') ?> · <?= $e($cityWeatherRetrieved) ?></div><?php endif; ?>
+</div>
 <div class="city-weather-summary"><?= $weatherIcon($skyDescription, $weatherIsNight) ?><div><div class="city-weather-temperature"><?php if (is_numeric($cityWeather['temperature_c']??null)): ?><?= number_format((float)$cityWeather['temperature_c'],1) ?><small> °C</small><?php else: ?>—<?php endif; ?></div><div class="city-weather-condition"><?= $e($skyDescription) ?></div></div></div>
 <div class="city-weather-grid">
 <?php if (is_numeric($cityWeather['wind_kmh']??null)): ?><div class="city-weather-stat"><div class="label"><?= $tr('Viento','Wind') ?></div><div class="city-weather-value"><?= number_format((float)$cityWeather['wind_kmh'],1) ?><small> km/h<?= is_string($cityWeather['wind_direction']??null)?' · '.$e($directionText($cityWeather['wind_direction'])):'' ?></small></div></div><?php endif; ?>
@@ -186,7 +191,10 @@ $skyDescription = $lang === 'en' ? match (mb_strtolower($skyDescription, 'UTF-8'
 <?php if (is_numeric($cityWeather['precipitation_probability_pct']??null)): ?><div class="city-weather-stat"><div class="label"><?= $tr('Prob. de lluvia','Rain chance') ?></div><div class="city-weather-value"><?= number_format((float)$cityWeather['precipitation_probability_pct'],0) ?><small> %</small></div></div><?php endif; ?>
 <?php if (is_numeric($cityWeather['relative_humidity_pct']??null)): ?><div class="city-weather-stat"><div class="label"><?= $tr('Humedad','Humidity') ?></div><div class="city-weather-value"><?= number_format((float)$cityWeather['relative_humidity_pct'],0) ?><small> %</small></div></div><?php endif; ?>
 </div>
-<div class="city-weather-foot"><?= $tr('Pronóstico municipal para Benito Juárez; no es una lectura en vivo ni representa condiciones puntuales de cada playa. Consultado:','Municipal forecast for Benito Juarez; it is not a live reading or a beach-specific condition report. Retrieved:') ?> <?= $e($dateText($cityWeather['retrieved_label']??$cityWeather['retrieved_at']??'')) ?></div>
+<div class="city-weather-foot">
+<div><?= $tr('El pronóstico resume las condiciones previstas para todo el municipio de Benito Juárez.','This forecast summarizes expected conditions across the municipality of Benito Juarez.') ?></div>
+<div><?= $tr('Hora de referencia del pronóstico','Forecast reference time') ?> · <?= $e($dateText($cityWeather['valid_label'])) ?></div>
+</div>
 </section>
 <?php endif; ?></div></div></header>
 <main class="shell main"><section class="intro"><div><div class="eyebrow"><?= $tr('Ranking de playas','Beach ranking') ?></div><h2><?= $tr('Mar más tranquilo, primero.','Calmest water, first.') ?></h2><p><?= $e($lang === 'en' ? 'Ranked by average wave height.' : ($payload['ranking_method'] ?? 'Ordenado por oleaje promedio.')) ?></p></div><div class="rule"><?= $tr('Menor oleaje · viento visible','Lower waves · wind shown') ?></div></section>
